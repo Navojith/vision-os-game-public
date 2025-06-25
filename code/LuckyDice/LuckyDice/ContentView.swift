@@ -20,9 +20,9 @@ struct ContentView: View {
             Text("LuckyDice")
                 .font(.extraLargeTitle)
             if !isPlaying {
-                ToggleImmersiveSpaceButton(isPlaying: $isPlaying, replay: false, isGameOver: $isGameOver)
+                ToggleImmersiveSpaceButton(isPlaying: $isPlaying, replay: false, isGameOver: $isGameOver, score: $score)
             } else if isPlaying && !isGameOver {
-                ToggleImmersiveSpaceButton(isPlaying: $isPlaying, replay: false, isGameOver: $isGameOver)
+                ToggleImmersiveSpaceButton(isPlaying: $isPlaying, replay: false, isGameOver: $isGameOver, score: $score)
                 Text("Score: \(score)")
                     .font(.largeTitle)
                 if diceData.rolledNumber != 0 {
@@ -34,7 +34,7 @@ struct ContentView: View {
                     .font(.largeTitle)
                 Text("Score: \(score)")
                     .font(.title)
-                ToggleImmersiveSpaceButton(isPlaying: $isPlaying, replay: true, isGameOver: $isGameOver)
+                ToggleImmersiveSpaceButton(isPlaying: $isPlaying, replay: true, isGameOver: $isGameOver, score: $score)
             }
         }
         .padding()

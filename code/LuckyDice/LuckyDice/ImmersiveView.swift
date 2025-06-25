@@ -114,13 +114,20 @@ struct ImmersiveView: View {
             map?.carMoveForward(diceData.rolledNumber, turningTo: selectedDirection)
         }
         .onChange(of: map?.isGameOver) { _, newValue in
-            if let isGameOverFromMap = map?.isGameOver {
+            if let isGameOverFromMap = newValue {
                 if isGameOverFromMap == true {
                     isGameOver = isGameOverFromMap
                     dismisWindow(id: "controls")
                 }
             }
         }
+        .onChange(of: map?.carPosition) { oldValue, newValue in
+            guard let oldPos = oldValue, let newPos = newValue else { return }
+            if (newPos.col != oldPos.col || newPos.row != oldPos.row) && !isGameOver {
+                score += 1
+            }
+        }
+
     }
     
     var dragGesture: some Gesture {

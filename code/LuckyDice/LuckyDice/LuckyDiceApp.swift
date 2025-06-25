@@ -44,5 +44,6 @@ struct LuckyDiceApp: App {
         WindowGroup(id: "controls") {
             ControllerView(selectedDirection: $selectedDirection, isControllerEnabled: $isControllerEnabled, currentRollID: $currentRollID)
         }
+        .defaultSize(width:500, height: 400)
      }
 }

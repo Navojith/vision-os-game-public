@@ -24,7 +24,7 @@ struct MapCell {
     var entity: Entity
 }
 
-struct CarPosition {
+struct CarPosition: Equatable {
     var row: Int
     var col: Int
     var carDirection: Direction

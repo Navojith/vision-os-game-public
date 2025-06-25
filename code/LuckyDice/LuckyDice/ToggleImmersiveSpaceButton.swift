@@ -16,6 +16,7 @@ struct ToggleImmersiveSpaceButton: View {
     @Binding var isPlaying: Bool
     var replay: Bool
     @Binding var isGameOver: Bool
+    @Binding var score: Int
 
     var body: some View {
         Button {
@@ -27,6 +28,7 @@ struct ToggleImmersiveSpaceButton: View {
                         dismissWindow(id: "controls")
                         isPlaying.toggle()
                         isGameOver = false
+                        score = 0
                         // Don't set immersiveSpaceState to .closed because there
                         // are multiple paths to ImmersiveView.onDisappear().
                         // Only set .closed in ImmersiveView.onDisappear().

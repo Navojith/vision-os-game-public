@@ -16,10 +16,10 @@ struct ControllerView: View {
         VStack {
             if !isControllerEnabled {
                 Text("Roll the Dice")
+                    .font(.extraLargeTitle)
             } else {
                 Text("Select the Direction")
-                    .font(.largeTitle)
-                    .padding()
+                    .font(.extraLargeTitle)
                 HStack {
                     Spacer()
                     Button("North") {
