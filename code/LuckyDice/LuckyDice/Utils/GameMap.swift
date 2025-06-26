@@ -52,6 +52,8 @@ class GameMap {
                 return false
         }
     }
+    var carSound: AudioFileResource?
+    var gameOverSound: AudioFileResource?
     
     
     init(content: RealityViewContent, size: Int, redTile: Entity, blueTile: Entity, blackTile: Entity, car: Entity) {
@@ -66,6 +68,7 @@ class GameMap {
     }
     
     func generateMap(size: Int) -> [[MapCell]] {
+        loadAudio()
         var newMap: [[MapCell]] = []
         
         for row in 0..<size {
@@ -82,6 +85,13 @@ class GameMap {
                     carClone.scale = carPosition.carScale
                     carClone.transform.rotation = simd_quatf(angle: 0, axis: [0, 1, 0])
                     carClone.position = SIMD3<Float>(Float(col), 0.1, Float(row))
+                    carClone.spatialAudio = SpatialAudioComponent()
+                    if let sound = carSound {
+                        _ = carClone.prepareAudio(sound)
+                    }
+                    if let gameOverAudio = gameOverSound {
+                        _ = carClone.prepareAudio(gameOverAudio)
+                    }
                     content.add(carClone)
                     self.carEntity = carClone
                 } else {
@@ -104,6 +114,23 @@ class GameMap {
         }
 
         return newMap
+    }
+    
+    func loadAudio() {
+        Task {
+            do {
+                carSound = try await AudioFileResource.load(
+                    named: "CarSound",
+                    configuration: .init(shouldLoop: false)
+                )
+                gameOverSound = try await AudioFileResource.load(
+                    named: "GameOverSound",
+                    configuration: .init(shouldLoop: false)
+                )
+            } catch {
+                print("🎧 Failed to load sound:", error)
+            }
+        }
     }
     
     
@@ -142,6 +169,24 @@ class GameMap {
         newCol = max(0, min(size - 1, newCol))
 
         let newTranslation = SIMD3<Float>(Float(newCol), 0.1, Float(newRow))
+        
+        if BackgroundMusicManager.isPlaying {
+            // Play sound and capture controller
+            var playbackController: AudioPlaybackController? = nil
+            if let sound = carSound {
+                playbackController = carEntity.playAudio(sound)
+            }
+            
+            let moveDuration = 0.7 * Double(number)
+            
+            // Schedule sound stop/fade after movement completes
+            Task.detached { @MainActor in
+                try await Task.sleep(nanoseconds: UInt64(moveDuration * 1_000_000_000))
+                if let controller = playbackController {
+                    controller.stop()
+                }
+            }
+        }
 
         carEntity.move(
             to: Transform(
@@ -156,5 +201,22 @@ class GameMap {
 
         carPosition.row = newRow
         carPosition.col = newCol
+        
+       
+        if isGameOver {
+            if BackgroundMusicManager.isPlaying {
+                Task.detached {
+                    if let entity = self.carEntity,
+                       let sound = self.gameOverSound {
+                        BackgroundMusicManager.shared.stop()
+                        try? await Task.sleep(nanoseconds: 1 * 1_000_000_000)
+                        let controller = await entity.playAudio(sound)
+                        try? await Task.sleep(nanoseconds: 3 * 1_000_000_000)
+                        await controller.stop()
+                        BackgroundMusicManager.shared.play()
+                    }
+                }
+            }
+        }
     }
 }

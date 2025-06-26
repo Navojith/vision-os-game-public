@@ -21,7 +21,11 @@ struct LuckyDiceApp: App {
     @State private var selectedDirection: Direction = .east
     @State private var isControllerEnabled: Bool = false
     @State private var currentRollID: UUID?
-
+    
+    init() {
+        BackgroundMusicManager.shared.play()
+    }
+    
     var body: some Scene {
         WindowGroup {
             ContentView(score: $score, isGameOver: $isGameOver, diceData: diceData)

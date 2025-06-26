@@ -63,6 +63,15 @@ struct ImmersiveView: View {
             
             map = GameMap(content: content, size: 5, redTile: redTileModel, blueTile: blueTileModel, blackTile: blackTileModel, car: carModel)
             
+            if let compassModel = gameScene.findEntity(named: "Compass") {
+                let compass = compassModel.clone(recursive: true)
+                compass.scale = [0.005, 0.005, 0.005]
+                compass.position = SIMD3<Float>(Float(-1), 0, Float(-1))
+                let yaw = simd_quatf(angle: -.pi/2, axis: [0, 1, 0])   // Rotate around Y
+                let roll = simd_quatf(angle: .pi/2, axis: [0, 0, 1])  // Rotate around Z
+                compass.transform.rotation = yaw * roll
+                content.add(compass)
+            }
             
             if let diceModel = try? await Entity(named: "dice"),
                 let dice = diceModel.children.first?.children.first,
