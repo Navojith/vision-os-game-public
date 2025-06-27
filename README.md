@@ -149,9 +149,12 @@ The following components were used in the LuckyDice App, Button, WindowGroups, V
     </li>
 </ol>
 
+For more details, refer to the "VisionOS Learning Reflection.docx" document uploaded to the root directory of this repository
+
 ---
 
 #### 08. Reflection
+For more details, refer to the "VisionOS Learning Reflection.docx" document uploaded to the root directory of this repository
 <ul>
     <li> Challenges
         <ul>
