@@ -7,7 +7,7 @@ Please go under edit and edit this file as needed for your project.  There is no
 # Student Name - Gunathilaka L.P.N.
 
 #### 01. Brief Description of Project
-<b>LuckyDice<b> challenges the player to navigate a toy car across a randomly generated grid-based map with a physically simulated dice roll. In each turn:<br />
+<b>LuckyDice</b> challenges the player to navigate a toy car across a randomly generated grid-based map with a physically simulated dice roll. In each turn:<br />
 <ul>
     <li>The player grabs and releases a 3D dice model</li>
     <li>RealityKit simulates gravity, collisions, and realistic bouncing off floor, grid tiles, car and the compass</li>
@@ -63,9 +63,45 @@ The goal of the game is to keep moving through the grid map, only stopping on sa
 ---
 
 #### 04. Briefly document the functionality of the screens you have (Include screen shots of images)
-e.g. The first screen is used to capture a photo and it will be then processed for identifying the landmarks in the photo.
-
-![Screen 1](Resources/screen01.png)  
+<b>TitleScreen:</b> The main screen of the application which offers the options to play the game and mute/unmute music<br/>
+<img src="./Resources/TitleScreen.png" alt="TitleScreen" width="800">
+<br/>
+<br/>
+<br/>
+<b>ScoreBoardScreen & InstructionsScreen:</b> Once the user clicks play button, title screen adds a new elements to keep track of the score and rolled number. Also, a new window is opened to instruct the user to roll the die<br />
+<img src="./Resources/ScoreBoard_Controller.png" alt="ScoreBoard_Controller" width="800">
+<br/>
+<br/>
+<br/>
+<b>Map:</b> Once the user start the game, a map will be randomly generated. The map tiles are hand crafted and have reflective properties for aesthetic purposes<br />
+<img src="./Resources/Map-1.png" alt="Map" width="800">
+<img src="./Resources/Map-2.png" alt="Map" width="800">
+<br/>
+<br/>
+<br/>
+<b>Car, Compass and Dice:</b> Also, a toy car will spawn in the black tile (Spawn point). A compass is spawned outside the grid map and it can be used to identify directions. Also, a die will spawn outside the map area as well. As mentioned in the InstructionScreen, user must drag the dice in the air and let it fall with gravity. The rolled number will also update in the ScoreBoardScreen.
+<img src="./Resources/Dice_Compass_Car.png" alt="Dice_Compass_Car" width="800">
+<img src="./Resources/Car-1.png" alt="Map" width="800">
+<img src="./Resources/Car-2.png" alt="Map" width="800">
+<br/>
+<br/>
+<br/>
+<b>ControllerScreen:</b> Once the die is rolled, the InstructionScreen will be changed to ControllerScreen. User can select the direction they want the car to move using the ControllerScreen. Compass can be used to identify the four cardinal directions. Once it is selected car will move in that direction for number of tiles, determined by the rolled dice number
+<img src="./Resources/Controller.png" alt="Map" width="800">
+<br/>
+<br/>
+<br/>
+<b>ScoreUpdates:</b> If the car stops in a safe zone (blue tile) the score will be increased by one. they can continue to play the game
+<img src="./Resources/Safe.png" alt="SafeZone" width="800">
+<img src="./Resources/ScoreUpdate.png" alt="Score" width="800">
+<br/>
+<br/>
+<br/>
+<b>GameOverScreen:</b> If the car stops in a danger zone (red tile) the game over music will be played. And ControllerScreen/InstructionScreen will automatically closed so that the user cannot keep playing. The ScoreBoardScreen will be changed to GameOverScreen where the user can view their final score and quit to TitleScreen.
+<img src="./Resources/GameOver-1.png" alt="GameOver" width="800">
+<img src="./Resources/GameOver-2.png" alt="GameOver" width="800">
+<br/>
+<br/>
 
 ---
 
@@ -133,3 +169,8 @@ The following components were used in the LuckyDice App, Button, WindowGroups, V
         </ul>
     </li>
 </ul>
+
+---
+
+#### GenAI Usage
+https://chatgpt.com/share/685ea04d-f380-8013-a467-c7c1df0ec6c1
