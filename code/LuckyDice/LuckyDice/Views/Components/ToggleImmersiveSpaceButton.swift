@@ -17,6 +17,8 @@ struct ToggleImmersiveSpaceButton: View {
     var replay: Bool
     @Binding var isGameOver: Bool
     @Binding var score: Int
+    @Bindable var diceData: DiceData
+    @Binding var isControllerEnabled: Bool
 
     var body: some View {
         Button {
@@ -29,6 +31,8 @@ struct ToggleImmersiveSpaceButton: View {
                         isPlaying.toggle()
                         isGameOver = false
                         score = 0
+                        diceData.rolledNumber = 0
+                        isControllerEnabled = false
                         // Don't set immersiveSpaceState to .closed because there
                         // are multiple paths to ImmersiveView.onDisappear().
                         // Only set .closed in ImmersiveView.onDisappear().

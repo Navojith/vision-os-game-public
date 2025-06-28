@@ -17,7 +17,7 @@ final class BackgroundMusicManager {
     guard let url = Bundle.main.url(forResource: "BGMusic", withExtension: "mp3") else { return }
     player = try? AVAudioPlayer(contentsOf: url)
     player?.numberOfLoops = -1 
-    player?.volume = 0.5
+    player?.volume = 0.3
   }
 
   func play() { player?.play() }

@@ -28,7 +28,7 @@ struct LuckyDiceApp: App {
     
     var body: some Scene {
         WindowGroup {
-            ContentView(score: $score, isGameOver: $isGameOver, diceData: diceData)
+            ContentView(score: $score, isGameOver: $isGameOver, diceData: diceData, isControllerEnabled: $isControllerEnabled)
                 .environment(appModel)
         }
         .defaultSize(width:400, height: 300)

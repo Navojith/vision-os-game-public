@@ -15,6 +15,7 @@ struct ContentView: View {
     @Binding var isGameOver: Bool
     var diceData: DiceData
     @State private var isPlayingSound: Bool = true
+    @Binding var isControllerEnabled: Bool
     
     var body: some View {
         HStack {
@@ -28,9 +29,9 @@ struct ContentView: View {
             Text("LuckyDice")
                 .font(.extraLargeTitle)
             if !isPlaying {
-                ToggleImmersiveSpaceButton(isPlaying: $isPlaying, replay: false, isGameOver: $isGameOver, score: $score)
+                ToggleImmersiveSpaceButton(isPlaying: $isPlaying, replay: false, isGameOver: $isGameOver, score: $score, diceData: diceData, isControllerEnabled: $isControllerEnabled)
             } else if isPlaying && !isGameOver {
-                ToggleImmersiveSpaceButton(isPlaying: $isPlaying, replay: false, isGameOver: $isGameOver, score: $score)
+                ToggleImmersiveSpaceButton(isPlaying: $isPlaying, replay: false, isGameOver: $isGameOver, score: $score, diceData: diceData, isControllerEnabled: $isControllerEnabled)
                 Text("Score: \(score)")
                     .font(.largeTitle)
                 if diceData.rolledNumber != 0 {
@@ -42,7 +43,7 @@ struct ContentView: View {
                     .font(.largeTitle)
                 Text("Score: \(score)")
                     .font(.title)
-                ToggleImmersiveSpaceButton(isPlaying: $isPlaying, replay: true, isGameOver: $isGameOver, score: $score)
+                ToggleImmersiveSpaceButton(isPlaying: $isPlaying, replay: true, isGameOver: $isGameOver, score: $score, diceData: diceData, isControllerEnabled: $isControllerEnabled)
             }
         }
         .padding()

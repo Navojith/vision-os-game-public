@@ -1,6 +1,6 @@
 # SE4020 - Assignment 02 - VisionOS App
 
-Please go under edit and edit this file as needed for your project.  There is no seperate documentation needed.
+Demo Link - https://drive.google.com/file/d/1rKpzaYXbQsIgxSeL9QkLZgKcKjL-lyw4/view?usp=sharing
 
 # Project Name - LuckyDice - A Mixed‑Reality Physics‑Based Strategy Game for Apple Vision Pro
 # Student Id - IT21286414
